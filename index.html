@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html laneg="pt-BR" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,6 +27,7 @@
     </script>
     
     <style>
+        /* Fundo com textura de circuito sutil e alto contraste */
         .circuit-pattern {
             background-color: #f8fafc;
             background-image: 
@@ -48,7 +49,7 @@
 <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-cyan-500 selection:text-white">
 
     <!-- =====================================================================
-1. CABEÇALHO E NAVEGAÇÃO FIXA
+         1. CABEÇALHO E NAVEGAÇÃO FIXA
     ====================================================================== -->
     <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -58,6 +59,7 @@
                 <a href="#inicio" class="flex items-center gap-3 group">
                     <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 p-0.5 shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform">
                         <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+                            <!-- SVG Emblema Circuito + Antena -->
                             <svg class="w-6 h-6 text-cyan-400" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M9 9H23M9 18H19M9 27H23M9 9V27" stroke="#06b6d4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
                                 <circle cx="24" cy="9" r="2.5" fill="#10b981"/>
@@ -86,9 +88,17 @@
                     <a href="#quiz-vocacional" class="hover:text-cyan-400 transition-colors">Quiz Vocacional</a>
                 </nav>
 
-                <!-- Botão de Ação Direta -->
+                <!-- Botões de Ação: Configurar Link + Jogar Agora -->
                 <div class="flex items-center gap-2 sm:gap-3">
-                    <a href="https://luanfelipe371.github.io/Eletrolab_MissaoEngenharia/jogot/" target="_blank" rel="noopener noreferrer" class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition-all flex items-center gap-2">
+                    <button onclick="abrirConfigurador()" title="Configurar URL Oficial do Jogo" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-cyan-400 transition-all" aria-label="Configurar link do jogo">
+                        <!-- Ícone Engrenagem SVG -->
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </button>
+                    
+                    <a href="#area-do-jogo" class="btn-jogar-direto px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition-all flex items-center gap-2">
                         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                         <span>Jogar Agora</span>
                     </a>
@@ -97,16 +107,74 @@
         </div>
     </header>
 
+    <!-- Modal de Configuração da URL do Jogo -->
+    <div id="modal-config-url" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white border border-slate-200 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">Link Oficial do Jogo</h3>
+                </div>
+                <button onclick="fecharConfigurador()" class="text-slate-400 hover:text-slate-700 p-1">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <p class="text-sm text-slate-600 leading-relaxed">
+                Cole abaixo o endereço onde o jogo <strong>Eletrolab: Missão Engenharia</strong> está publicado (itch.io, GitHub Pages, Vercel, etc.). Todos os botões <strong>"Jogar Agora"</strong> desta página serão atualizados automaticamente.
+            </p>
+            
+            <div>
+                <label for="input-url-jogo" class="block text-xs font-mono font-bold text-slate-700 uppercase mb-1.5">URL do Jogo:</label>
+                <input type="url" id="input-url-jogo" placeholder="https://seu-projeto.itch.io/eletrolab" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500">
+            </div>
+            
+            <div class="flex items-center justify-end gap-3 pt-2">
+                <button onclick="fecharConfigurador()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors">
+                    Cancelar
+                </button>
+                <button onclick="salvarUrlJogo()" class="px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-sm font-bold shadow-md transition-colors">
+                    Salvar Link
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificação Discreta (Toast) quando URL ainda é a padrão -->
+    <div id="aviso-url-padrao" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 border border-cyan-500/40 text-white p-4 rounded-2xl shadow-2xl flex items-start gap-3">
+        <div class="w-8 h-8 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+        </div>
+        <div class="text-xs space-y-1.5">
+            <p class="font-bold text-white text-sm">Configure o link do seu jogo!</p>
+            <p class="text-slate-300 leading-relaxed">Clique no botão abaixo para inserir a URL onde o jogo está hospedado e ativar o redirecionamento direto.</p>
+            <div class="pt-1 flex items-center gap-3">
+                <button onclick="abrirConfigurador(); fecharAviso();" class="text-emerald-400 hover:text-emerald-300 font-bold underline">Inserir Link Agora</button>
+                <button onclick="fecharAviso()" class="text-slate-400 hover:text-white">Fechar</button>
+            </div>
+        </div>
+    </div>
+
     <!-- =====================================================================
-2. HERO SECTION (APRESENTAÇÃO PRINCIPAL)
+         2. HERO SECTION (APRESENTAÇÃO PRINCIPAL)
     ====================================================================== -->
     <section id="inicio" class="dark-grid-bg text-white py-16 sm:py-24 border-b border-slate-800 relative overflow-hidden">
+        <!-- Efeitos de brilho suave no fundo -->
         <div class="absolute -top-24 -left-24 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
+                <!-- Coluna de Texto Principal -->
                 <div class="lg:col-span-7 text-center lg:text-left space-y-6">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-semibold">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -125,7 +193,7 @@
                     </p>
                     
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="https://luanfelipe371.github.io/Eletrolab_MissaoEngenharia/jogot/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-extrabold text-base shadow-xl shadow-cyan-500/20 transition-all flex items-center justify-center gap-2.5">
+                        <a href="#area-do-jogo" class="btn-jogar-direto w-full sm:w-auto px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-extrabold text-base shadow-xl shadow-cyan-500/20 transition-all flex items-center justify-center gap-2.5">
                             <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                             <span>Jogar Agora</span>
                         </a>
@@ -139,14 +207,682 @@
                     </div>
                 </div>
 
+                <!-- Coluna Visual: Brasão / Logo Oficial Grande SVG -->
                 <div class="lg:col-span-5 flex justify-center">
                     <div class="w-full max-w-sm bg-slate-900/90 border border-slate-700/80 rounded-3xl p-8 shadow-2xl relative">
                         <div class="absolute top-4 right-4 px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-[10px] font-mono text-cyan-400">
                             v2.0 • SIMULADOR
                         </div>
                         
-                        <svg class="w-full h-auto max-w-[260px] mx-auto" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Logo Vetorial Completa -->
+                        <svg id="logo-oficial-eletrolab" class="w-full h-auto max-w-[260px] mx-auto" viewBox="0 0 320 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Hexágono Tecnológico -->
                             <path d="M160 16L276 83V217L160 284L44 217V83L160 16Z" fill="#0f172a" stroke="url(#gradBorder)" stroke-width="4"/>
+                            <!-- Trilhas de Circuito Internas -->
                             <path d="M80 105H115L130 90H190L205 105H240" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round"/>
                             <path d="M80 195H120L135 210H185L200 195H240" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
-                            <circle cx="
+                            <circle cx="80" cy="105" r="4" fill="#06b6d4"/>
+                            <circle cx="240" cy="105" r="4" fill="#06b6d4"/>
+                            <circle cx="80" cy="195" r="4" fill="#10b981"/>
+                            <circle cx="240" cy="195" r="4" fill="#10b981"/>
+                            
+                            <!-- Símbolo Central: Microchip + Ondas de Rádio -->
+                            <rect x="122" y="114" width="76" height="72" rx="14" fill="#1e293b" stroke="#06b6d4" stroke-width="3"/>
+                            <!-- Pinos do Chip -->
+                            <path d="M138 104V114M160 104V114M182 104V114M138 186V196M160 186V196M182 186V196" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M112 132H122M112 150H122M112 168H122M198 132H208M198 150H208M198 168H208" stroke="#06b6d4" stroke-width="3" stroke-linecap="round"/>
+                            
+                            <!-- Raio / Sinal dentro do Chip -->
+                            <path d="M164 128L146 152H160L156 172L174 148H160L164 128Z" fill="url(#gradBolt)"/>
+                            
+                            <!-- Ondas de Telecomunicação no Topo -->
+                            <path d="M142 74C152 65 168 65 178 74" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M130 62C147 48 173 48 190 62" stroke="#06b6d4" stroke-width="3" stroke-linecap="round"/>
+                            
+                            <defs>
+                                <linearGradient id="gradBorder" x1="44" y1="16" x2="276" y2="284" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#06b6d4"/>
+                                    <stop offset="1" stop-color="#10b981"/>
+                                </linearGradient>
+                                <linearGradient id="gradBolt" x1="146" y1="128" x2="174" y2="172" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#38bdf8"/>
+                                    <stop offset="1" stop-color="#10b981"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+
+                        <div class="text-center mt-4 space-y-1">
+                            <p class="text-lg font-extrabold text-white tracking-wide">ELETROLAB</p>
+                            <p class="text-xs font-mono text-emerald-400 uppercase tracking-widest">Eletrônica & Telecomunicações</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. ÁREA DESTINADA AO JOGO: COMO FUNCIONA & ACESSO DIRETO
+    ====================================================================== -->
+    <section id="area-do-jogo" class="py-20 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+            
+            <!-- Bloco Superior: Apresentação do Jogo + Cartão de Acesso Direto -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-mono font-bold">
+                        O JOGO • SIMULADOR EDUCACIONAL
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">
+                        Como Funciona o <span class="text-cyan-600">Eletrolab: Missão Engenharia</span>
+                    </h2>
+                    <p class="text-slate-600 text-base leading-relaxed">
+                        <strong>A História da Missão:</strong> Após uma tempestade solar severa atingir uma cidade inteligente, redes de comunicação entraram em colapso e sistemas críticos ficaram sem energia estável. Você assume o papel de engenheiro na central <strong>Eletrolab</strong> para diagnosticar falhas, montar circuitos e restabelecer os enlaces de telecomunicações antes que o sistema caia por completo.
+                    </p>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        O jogo transforma conceitos reais da faculdade de engenharia em desafios visuais e práticos — ideal para testar suas habilidades de raciocínio lógico sem risco de queimar componentes reais!
+                    </p>
+                </div>
+
+                <!-- Card Destacado com Link Direto para o Jogo -->
+                <div class="lg:col-span-5">
+                    <div class="bg-slate-900 text-white rounded-3xl p-7 sm:p-8 shadow-2xl border border-slate-800 space-y-6 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl"></div>
+                        
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-mono font-bold">
+                                ACESSO ONLINE GRATUITO
+                            </span>
+                            <span class="text-xs font-mono text-slate-400">PC & Mobile</span>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-2xl font-extrabold text-white">Pronto para jogar?</h3>
+                            <p class="text-slate-300 text-sm mt-2 leading-relaxed">
+                                Clique no botão abaixo para abrir o simulador <strong>Eletrolab: Missão Engenharia</strong> diretamente no seu navegador.
+                            </p>
+                        </div>
+
+                        <!-- Exibição do Link Configurado -->
+                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
+                            <div class="truncate text-xs font-mono text-cyan-400" id="texto-link-atual">
+                                https://eletrolab-missao-engenharia.demo
+                            </div>
+                            <button onclick="abrirConfigurador()" class="shrink-0 text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-2.5 py-1.5 rounded-lg transition-colors">
+                                Editar Link
+                            </button>
+                        </div>
+
+                        <a href="#area-do-jogo" class="btn-jogar-direto w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-extrabold text-base shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2.5">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <span>Acessar e Jogar Agora</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ciclo de Jogabilidade em 4 Etapas -->
+            <div class="space-y-8">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-cyan-600 font-mono text-xs font-bold uppercase tracking-widest">Mecânica do Simulador</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Ciclo de Jogo em 4 Etapas</h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Etapa 1 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:border-cyan-400 transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-600 text-white font-mono font-bold flex items-center justify-center mb-4">
+                            01
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-2">Diagnóstico</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Receba o alerta de crise, inspecione o diagrama danificado e identifique onde há queda de tensão ou perda de sinal.
+                        </p>
+                    </div>
+
+                    <!-- Etapa 2 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:border-cyan-400 transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-sky-600 text-white font-mono font-bold flex items-center justify-center mb-4">
+                            02
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-2">Estratégia</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Analise os recursos disponíveis na bancada e escolha os componentes eletrônicos ou frequências adequadas para a missão.
+                        </p>
+                    </div>
+
+                    <!-- Etapa 3 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:border-emerald-400 transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-mono font-bold flex items-center justify-center mb-4">
+                            03
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-2">Execução</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Monte o circuito na protoboard virtual, conecte portas lógicas e alinhe antenas para contornar interferências urbanas.
+                        </p>
+                    </div>
+
+                    <!-- Etapa 4 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:border-emerald-400 transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-teal-600 text-white font-mono font-bold flex items-center justify-center mb-4">
+                            04
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-2">Resolução</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Valide o funcionamento no osciloscópio virtual, restaure o sistema da cidade e desbloqueie novos níveis de engenharia.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Os 3 Módulos de Laboratório do Jogo -->
+            <div class="space-y-8">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-emerald-600 font-mono text-xs font-bold uppercase tracking-widest">Ambientes Interativos</span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Módulos de Laboratório</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Módulo 1 -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-2">Laboratório de Circuitos</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Dimensionamento de resistores, capacitores, proteção de sensores e programação de portas lógicas (AND, OR, NOT) para automação.
+                        </p>
+                    </div>
+
+                    <!-- Módulo 2 -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-2">Laboratório de Telecomunicações</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Ajuste de frequência e potência em torres de transmissão, roteamento por fibra óptica e eliminação de ruído no espectro de rádio.
+                        </p>
+                    </div>
+
+                    <!-- Módulo 3 -->
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all">
+                        <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center mb-4">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-2">Laboratório de Potência & IoT</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Integração de sensores inteligentes conectados à nuvem e balanceamento energético para manter a cidade sustentável operando.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. GUIA APROFUNDADO DAS ENGENHARIAS (COM FOTOS E DETALHES)
+    ====================================================================== -->
+    <section id="profissoes" class="circuit-pattern py-20 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-cyan-700 font-mono text-xs font-bold uppercase tracking-widest">Carreiras & Mercado</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+                    Conheça as Áreas da Engenharia
+                </h2>
+                <p class="text-slate-600 text-base">
+                    Entenda como cada formação atua no mundo real e como elas se complementam para fazer a tecnologia funcionar.
+                </p>
+            </div>
+
+            <!-- Seletor de Abas Interativo -->
+            <div class="flex flex-wrap justify-center gap-3">
+                <button id="tab-eletronica" onclick="selecionarCarreira('eletronica')" class="px-6 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all bg-cyan-600 text-white shadow-lg shadow-cyan-600/20">
+                    Engenharia Eletrônica
+                </button>
+                <button id="tab-telecom" onclick="selecionarCarreira('telecom')" class="px-6 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all bg-white text-slate-700 border border-slate-300 hover:border-emerald-500">
+                    Engenharia de Telecomunicações
+                </button>
+            </div>
+
+            <!-- CONTEÚDO 1: ENGENHARIA ELETRÔNICA -->
+            <div id="conteudo-eletronica" class="bg-white border border-slate-200 rounded-3xl shadow-xl overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Foto Ilustrativa com Fallback -->
+                    <div class="lg:col-span-5 relative min-h-[280px] bg-slate-900">
+                        <img 
+                            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x600/0f172a/06b6d4?text=Engenharia+Eletronica';" 
+                            alt="Placa de circuito eletrônico e microprocessadores" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent flex items-end p-6">
+                            <div>
+                                <span class="px-2.5 py-1 rounded-md bg-cyan-500 text-slate-950 font-mono text-xs font-bold">O CÉREBRO DO HARDWARE</span>
+                                <p class="text-white font-bold text-lg mt-2">Circuitos, Microcontroladores & Automação</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detalhes da Profissão -->
+                    <div class="lg:col-span-7 p-7 sm:p-10 space-y-6">
+                        <div>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Engenharia Eletrônica</h3>
+                            <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+                                O engenheiro eletricista com ênfase em <strong>Eletrônica</strong> projeta, desenvolve e mantém dispositivos, placas de circuito impresso (PCBs), sensores e sistemas embarcados que dão inteligência a máquinas, veículos, equipamentos médicos e smartphones.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                                <h4 class="font-bold text-slate-900 text-sm mb-2.5 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-cyan-600"></span>
+                                    Áreas de Atuação
+                                </h4>
+                                <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <li>• Sistemas Embarcados e IoT (Internet das Coisas)</li>
+                                    <li>• Robótica Industrial e Automação</li>
+                                    <li>• Microeletrônica e Design de Chips</li>
+                                    <li>• Engenharia Biomédica e Instrumentação</li>
+                                    <li>• Eletrônica Automotiva e Aeroespacial</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                                <h4 class="font-bold text-slate-900 text-sm mb-2.5 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-cyan-600"></span>
+                                    Matérias-Chave no Curso
+                                </h4>
+                                <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <li>• Análise de Circuitos Elétricos</li>
+                                    <li>• Eletrônica Analógica e Digital</li>
+                                    <li>• Microprocessadores e Microcontroladores</li>
+                                    <li>• Sistemas de Controle e Sinais</li>
+                                    <li>• Arquitetura de Computadores</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                            <p class="text-xs sm:text-sm text-slate-600">
+                                <strong>Perfil:</strong> Curiosidade para entender como aparelhos funcionam por dentro e gosto por programação de hardware.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CONTEÚDO 2: ENGENHARIA DE TELECOMUNICAÇÕES -->
+            <div id="conteudo-telecom" class="hidden bg-white border border-slate-200 rounded-3xl shadow-xl overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <!-- Foto Ilustrativa com Fallback -->
+                    <div class="lg:col-span-5 relative min-h-[280px] bg-slate-900">
+                        <img 
+                            src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x600/0f172a/10b981?text=Engenharia+de+Telecomunicacoes';" 
+                            alt="Infraestrutura de redes e cabos de fibra óptica" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent flex items-end p-6">
+                            <div>
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-500 text-slate-950 font-mono text-xs font-bold">O SISTEMA NERVOSO GLOBAL</span>
+                                <p class="text-white font-bold text-lg mt-2">Redes 5G/6G, Satélites & Fibra Óptica</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detalhes da Profissão -->
+                    <div class="lg:col-span-7 p-7 sm:p-10 space-y-6">
+                        <div>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Engenharia de Telecomunicações</h3>
+                            <p class="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
+                                O engenheiro de <strong>Telecomunicações</strong> projeta, implanta e gerencia os sistemas que permitem transmitir voz, dados e vídeo em alta velocidade por todo o planeta — desde redes móveis 5G e cabos submarinos de fibra óptica até comunicações via satélite.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                                <h4 class="font-bold text-slate-900 text-sm mb-2.5 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                                    Áreas de Atuação
+                                </h4>
+                                <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <li>• Redes Móveis de Alta Velocidade (5G e 6G)</li>
+                                    <li>• Comunicações Ópticas e Data Centers</li>
+                                    <li>• Sistemas via Satélite e Radar</li>
+                                    <li>• Segurança Cibernética e Redes Corporativas</li>
+                                    <li>• Processamento Digital de Áudio e Vídeo</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+                                <h4 class="font-bold text-slate-900 text-sm mb-2.5 flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                                    Matérias-Chave no Curso
+                                </h4>
+                                <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5">
+                                    <li>• Eletromagnetismo e Propagação de Ondas</li>
+                                    <li>• Antenas e Micro-ondas</li>
+                                    <li>• Princípios de Comunicações Analógicas/Digitais</li>
+                                    <li>• Redes de Computadores e Protocolos</li>
+                                    <li>• Processamento Digital de Sinais (PDS)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                            <p class="text-xs sm:text-sm text-slate-600">
+                                <strong>Perfil:</strong> Interesse por conectividade global, ondas eletromagnéticas, internet de alta performance e infraestrutura crítica.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. QUIZ VOCACIONAL INTERATIVO PARA OS VISITANTES DA FEIRA
+    ====================================================================== -->
+    <section id="quiz-vocacional" class="py-20 bg-white">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center space-y-3 mb-10">
+                <span class="text-emerald-600 font-mono text-xs font-bold uppercase tracking-widest">Teste Rápido</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">
+                    Qual Engenharia Combina Mais com Você?
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    Responda 4 perguntas rápidas e descubra seu perfil no universo do <strong>Eletrolab</strong>.
+                </p>
+            </div>
+
+            <!-- Container do Quiz -->
+            <div class="bg-slate-50 border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-lg">
+                
+                <!-- Área das Perguntas -->
+                <div id="quiz-container" class="space-y-6">
+                    <div class="flex items-center justify-between text-xs font-mono font-bold text-slate-500">
+                        <span id="quiz-progresso">PERGUNTA 1 DE 4</span>
+                        <span class="text-cyan-700">ELETROLAB QUIZ</span>
+                    </div>
+                    
+                    <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                        <div id="quiz-barra" class="bg-gradient-to-r from-cyan-500 to-emerald-500 h-full transition-all duration-300" style="width: 25%"></div>
+                    </div>
+
+                    <h3 id="quiz-pergunta" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+                        Carregando pergunta...
+                    </h3>
+
+                    <div id="quiz-opcoes" class="space-y-3">
+                        <!-- Opções inseridas via JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Área do Resultado -->
+                <div id="quiz-resultado" class="hidden text-center space-y-6 py-4">
+                    <div id="resultado-badge" class="inline-block px-4 py-1.5 rounded-full bg-cyan-100 text-cyan-800 font-mono text-xs font-bold uppercase">
+                        SEU PERFIL IDEAL
+                    </div>
+                    
+                    <h3 id="resultado-titulo" class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                        Engenharia Eletrônica
+                    </h3>
+                    
+                    <p id="resultado-descricao" class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+                        Descrição do resultado.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                        <a href="#area-do-jogo" class="btn-jogar-direto w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-extrabold text-sm shadow-md hover:brightness-105 transition-all flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <span>Testar no Jogo Agora</span>
+                        </a>
+                        <button onclick="reiniciarQuiz()" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition-all">
+                            Refazer Teste
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. RODAPÉ COM CHAMADA FINAL PARA O JOGO
+    ====================================================================== -->
+    <footer class="bg-slate-900 text-slate-300 py-14 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-slate-800">
+                <div class="text-center md:text-left space-y-2">
+                    <span class="text-xl font-extrabold text-white tracking-tight">
+                        ELETRO<span class="text-cyan-400">LAB</span>: MISSÃO ENGENHARIA
+                    </span>
+                    <p class="text-sm text-slate-400 max-w-md">
+                        Projeto acadêmico apresentado na Feira de Ciências — conectando teoria e prática através da gamificação.
+                    </p>
+                </div>
+
+                <a href="#area-do-jogo" class="btn-jogar-direto px-7 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg transition-all flex items-center gap-2.5">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Jogar Eletrolab Agora</span>
+                </a>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>Engenharia Eletrônica & Engenharia de Telecomunicações • Feira de Ciências</p>
+                <button onclick="abrirConfigurador()" class="text-slate-400 hover:text-cyan-400 underline transition-colors">
+                    Configurar Link do Jogo
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT AUTOCONTIDO (SEM DEPENDÊNCIAS EXTERNAS)
+    ====================================================================== -->
+    <script>
+        // 1. GERENCIAMENTO DO LINK OFICIAL DO JOGO
+        const URL_PADRAO = 'https://luanfelipe371.github.io/Eletrolab_MissaoEngenharia/jogot/';
+        let urlAtualDoJogo = localStorage.getItem('eletrolab_game_url') || URL_PADRAO;
+
+        function atualizarBotoesDoJogo() {
+            const botoes = document.querySelectorAll('.btn-jogar-direto');
+            const textoLink = document.getElementById('texto-link-atual');
+            
+            if (textoLink) {
+                textoLink.textContent = urlAtualDoJogo;
+            }
+
+            botoes.forEach(btn => {
+                btn.setAttribute('href', urlAtualDoJogo);
+                if (urlAtualDoJogo !== URL_PADRAO) {
+                    btn.setAttribute('target', '_blank');
+                    btn.setAttribute('rel', 'noopener noreferrer');
+                    btn.onclick = null;
+                } else {
+                    btn.removeAttribute('target');
+                    btn.onclick = function(e) {
+                        e.preventDefault();
+                        mostrarAviso();
+                    };
+                }
+            });
+        }
+
+        function abrirConfigurador() {
+            const input = document.getElementById('input-url-jogo');
+            input.value = urlAtualDoJogo !== URL_PADRAO ? urlAtualDoJogo : '';
+            document.getElementById('modal-config-url').classList.remove('hidden');
+        }
+
+        function fecharConfigurador() {
+            document.getElementById('modal-config-url').classList.add('hidden');
+        }
+
+        function salvarUrlJogo() {
+            const valor = document.getElementById('input-url-jogo').value.trim();
+            if (valor) {
+                urlAtualDoJogo = valor.startsWith('http://') || valor.startsWith('https://') 
+                    ? valor 
+                    : 'https://' + valor;
+                localStorage.setItem('eletrolab_game_url', urlAtualDoJogo);
+            } else {
+                urlAtualDoJogo = URL_PADRAO;
+                localStorage.removeItem('eletrolab_game_url');
+            }
+            atualizarBotoesDoJogo();
+            fecharConfigurador();
+            fecharAviso();
+        }
+
+        function mostrarAviso() {
+            document.getElementById('aviso-url-padrao').classList.remove('hidden');
+        }
+
+        function fecharAviso() {
+            document.getElementById('aviso-url-padrao').classList.add('hidden');
+        }
+
+        // 2. ALTERNÂNCIA ENTRE AS ABAS DAS ENGENHARIAS
+        function selecionarCarreira(area) {
+            const tabEletronica = document.getElementById('tab-eletronica');
+            const tabTelecom = document.getElementById('tab-telecom');
+            const contEletronica = document.getElementById('conteudo-eletronica');
+            const contTelecom = document.getElementById('conteudo-telecom');
+
+            if (area === 'eletronica') {
+                tabEletronica.className = 'px-6 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all bg-cyan-600 text-white shadow-lg shadow-cyan-600/20';
+                tabTelecom.className = 'px-6 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all bg-white text-slate-700 border border-slate-300 hover:border-emerald-500';
+                contEletronica.classList.remove('hidden');
+                contTelecom.classList.add('hidden');
+            } else {
+                tabTelecom.className = 'px-6 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all bg-emerald-600 text-white shadow-lg shadow-emerald-600/20';
+                tabEletronica.className = 'px-6 py-3 rounded-2xl font-bold text-sm sm:text-base transition-all bg-white text-slate-700 border border-slate-300 hover:border-cyan-500';
+                contTelecom.classList.remove('hidden');
+                contEletronica.classList.add('hidden');
+            }
+        }
+
+        // 3. QUIZ VOCACIONAL INTERATIVO
+        const perguntasQuiz = [
+            {
+                texto: "Quando você vê uma nova tecnologia (como um drone ou smartphone), o que mais desperta sua curiosidade?",
+                opcoes: [
+                    { texto: "Abrir e entender os chips, sensores e a placa eletrônica por dentro.", tipo: "eletronica" },
+                    { texto: "Saber como ele se conecta sem fio, troca dados em alta velocidade e usa antenas.", tipo: "telecom" }
+                ]
+            },
+            {
+                texto: "Qual missão do Eletrolab parece mais empolgante para você?",
+                opcoes: [
+                    { texto: "Montar circuitos lógicos e programar microcontroladores para automatizar uma fábrica.", tipo: "eletronica" },
+                    { texto: "Alinhar torres 5G e cabos de fibra óptica para reconectar uma cidade inteira.", tipo: "telecom" }
+                ]
+            },
+            {
+                texto: "Com qual ferramenta você gostaria mais de trabalhar no laboratório?",
+                opcoes: [
+                    { texto: "Ferro de solda, protoboard, sensores e robôs autônomos.", tipo: "eletronica" },
+                    { texto: "Analisadores de espectro, antenas direcionais e roteadores ópticos.", tipo: "telecom" }
+                ]
+            },
+            {
+                texto: "Qual impacto você mais gostaria de gerar na sociedade?",
+                opcoes: [
+                    { texto: "Criar equipamentos médicos inteligentes, carros elétricos e hardware inovador.", tipo: "eletronica" },
+                    { texto: "Levar internet ultrarrápida e comunicação via satélite para qualquer lugar do mundo.", tipo: "telecom" }
+                ]
+            }
+        ];
+
+        let indiceAtual = 0;
+        let pontosEletronica = 0;
+        let pontosTelecom = 0;
+
+        function renderizarPergunta() {
+            const p = perguntasQuiz[indiceAtual];
+            document.getElementById('quiz-progresso').textContent = `PERGUNTA ${indiceAtual + 1} DE ${perguntasQuiz.length}`;
+            document.getElementById('quiz-barra').style.width = `${((indiceAtual + 1) / perguntasQuiz.length) * 100}%`;
+            document.getElementById('quiz-pergunta').textContent = p.texto;
+
+            const containerOpcoes = document.getElementById('quiz-opcoes');
+            containerOpcoes.innerHTML = '';
+
+            p.opcoes.forEach(opcao => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl bg-white hover:bg-cyan-50 border border-slate-200 hover:border-cyan-500 text-slate-800 font-medium text-sm sm:text-base transition-all shadow-sm flex items-center justify-between gap-3 group';
+                btn.innerHTML = `
+                    <span>${opcao.texto}</span>
+                    <span class="w-6 h-6 rounded-full border border-slate-300 group-hover:border-cyan-600 group-hover:bg-cyan-600 group-hover:text-white flex items-center justify-center text-xs shrink-0 transition-colors">→</span>
+                `;
+                btn.onclick = () => responderQuiz(opcao.tipo);
+                containerOpcoes.appendChild(btn);
+            });
+        }
+
+        function responderQuiz(tipo) {
+            if (tipo === 'eletronica') pontosEletronica++;
+            if (tipo === 'telecom') pontosTelecom++;
+
+            indiceAtual++;
+            if (indiceAtual < perguntasQuiz.length) {
+                renderizarPergunta();
+            } else {
+                mostrarResultadoQuiz();
+            }
+        }
+
+        function mostrarResultadoQuiz() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-resultado').classList.remove('hidden');
+
+            const badge = document.getElementById('resultado-badge');
+            const titulo = document.getElementById('resultado-titulo');
+            const desc = document.getElementById('resultado-descricao');
+
+            if (pontosEletronica > pontosTelecom) {
+                badge.className = 'inline-block px-4 py-1.5 rounded-full bg-cyan-100 text-cyan-800 font-mono text-xs font-bold uppercase';
+                titulo.textContent = 'Engenharia Eletrônica';
+                desc.textContent = 'Você tem perfil de criador de hardware! Sua afinidade está em projetar circuitos, programar sistemas embarcados, criar robôs e dar inteligência física aos dispositivos modernos.';
+                selecionarCarreira('eletronica');
+            } else if (pontosTelecom > pontosEletronica) {
+                badge.className = 'inline-block px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 font-mono text-xs font-bold uppercase';
+                titulo.textContent = 'Engenharia de Telecomunicações';
+                desc.textContent = 'Você tem perfil de arquiteto da conectividade! Sua afinidade está em redes 5G, fibra óptica, satélites e na transmissão de dados em alta velocidade que conecta o mundo inteiro.';
+                selecionarCarreira('telecom');
+            } else {
+                badge.className = 'inline-block px-4 py-1.5 rounded-full bg-sky-100 text-sky-800 font-mono text-xs font-bold uppercase';
+                titulo.textContent = 'Perfil Híbrido: IoT & Sistemas Inteligentes';
+                desc.textContent = 'Você equilibra perfeitamente o hardware e a conectividade! A área de Internet das Coisas (IoT) e Cidades Inteligentes une exatamente a Engenharia Eletrônica e as Telecomunicações.';
+            }
+        }
+
+        function reiniciarQuiz() {
+            indiceAtual = 0;
+            pontosEletronica = 0;
+            pontosTelecom = 0;
+            document.getElementById('quiz-resultado').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            renderizarPergunta();
+        }
+
+        // Inicialização imediata ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            atualizarBotoesDoJogo();
+            renderizarPergunta();
+        });
+    </script>
+</body>
+</html>
